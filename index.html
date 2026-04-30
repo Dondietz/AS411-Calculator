@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Sale Uplift Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            background-color: #28a745;
+            border: none;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Home Sale Uplift Calculator</h1>
+        <form id="calculator">
+            <label for="propertyValue">Property Value ($):</label>
+            <input type="number" id="propertyValue" required>
+
+            <label for="preparationCosts">Preparation Costs ($):</label>
+            <input type="number" id="preparationCosts" required>
+
+            <label for="sellingFees">Selling Fees ($):</label>
+            <input type="number" id="sellingFees" required>
+
+            <h2>Scenario Calculations</h2>
+            <label for="keepValue">Value if Kept ($):</label>
+            <input type="number" id="keepValue" required>
+
+            <label for="sellValue">Expected Selling Price ($):</label>
+            <input type="number" id="sellValue" required>
+
+            <button type="submit">Calculate Proceeds</button>
+        </form>
+
+        <div class="results" id="results" style="display:none;">    
+            <h2>Results</h2>
+            <p id="netProceeds">Net Proceeds Comparison:</p>
+            <p id="recommendation"></p>
+            <h3>Detailed Breakdown</h3>
+            <p>Keep Value: <span id="valueKeep"></span></p>
+            <p>Sell Value: <span id="valueSell"></span></p>
+            <p>Preparation Costs: <span id="calcPrepCost"></span></p>
+            <p>Selling Fees: <span id="calcSellFee"></span></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calculator').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const propertyValue = parseFloat(document.getElementById('propertyValue').value);
+            const preparationCosts = parseFloat(document.getElementById('preparationCosts').value);
+            const sellingFees = parseFloat(document.getElementById('sellingFees').value);
+            const keepValue = parseFloat(document.getElementById('keepValue').value);
+            const sellValue = parseFloat(document.getElementById('sellValue').value);
+
+            const netKeep = keepValue;
+            const netSell = sellValue - (preparationCosts + sellingFees);
+            document.getElementById('netProceeds').innerText = `Net Proceeds: Keep = $${netKeep.toFixed(2)}, Sell = $${netSell.toFixed(2)}`;
+
+            document.getElementById('recommendation').innerText = netKeep >= netSell ? 'Recommendation: Keep the property.' : 'Recommendation: Sell the property.';
+
+            document.getElementById('valueKeep').innerText = keepValue.toFixed(2);
+            document.getElementById('valueSell').innerText = sellValue.toFixed(2);
+            document.getElementById('calcPrepCost').innerText = preparationCosts.toFixed(2);
+            document.getElementById('calcSellFee').innerText = sellingFees.toFixed(2);
+            document.getElementById('results').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
